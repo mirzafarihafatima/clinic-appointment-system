@@ -1,0 +1,60 @@
+@page
+@model Clinic.Web.Pages.Doctors.CreateModel
+@{
+    ViewData["Title"] = "Add doctor";
+}
+
+<nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a asp-page="Index">Doctors</a></li><li class="breadcrumb-item active">Add</li></ol></nav>
+
+<div class="card p-4" style="max-width: 760px">
+    <h1 class="h4 mb-3"><i class="bi bi-person-badge me-2"></i>Add a doctor</h1>
+
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Input.FullName" class="form-label"></label>
+                <input asp-for="Input.FullName" class="form-control" />
+                <span asp-validation-for="Input.FullName" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.Specialization" class="form-label"></label>
+                <input asp-for="Input.Specialization" class="form-control" placeholder="e.g. Cardiology" />
+                <span asp-validation-for="Input.Specialization" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.Phone" class="form-label"></label>
+                <input asp-for="Input.Phone" class="form-control" />
+                <span asp-validation-for="Input.Phone" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.Email" class="form-label">Email <span class="text-muted">(optional)</span></label>
+                <input asp-for="Input.Email" class="form-control" />
+                <span asp-validation-for="Input.Email" class="text-danger small"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Input.DayStart" class="form-label"></label>
+                <input asp-for="Input.DayStart" type="time" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Input.DayEnd" class="form-label"></label>
+                <input asp-for="Input.DayEnd" type="time" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Input.SlotMinutes" class="form-label"></label>
+                <input asp-for="Input.SlotMinutes" type="number" min="5" max="240" step="5" class="form-control" />
+                <span asp-validation-for="Input.SlotMinutes" class="text-danger small"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Input.WeeklyOffDay" class="form-label"></label>
+                <select asp-for="Input.WeeklyOffDay" asp-items="Html.GetEnumSelectList<DayOfWeek>()" class="form-select"></select>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Save</button>
+            <a asp-page="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

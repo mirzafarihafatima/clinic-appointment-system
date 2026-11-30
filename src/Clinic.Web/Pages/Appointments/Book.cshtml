@@ -1,0 +1,116 @@
+@page
+@model Clinic.Web.Pages.Appointments.BookModel
+@{
+    ViewData["Title"] = "Book appointment";
+}
+
+<nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a asp-page="Index">Appointments</a></li><li class="breadcrumb-item active">Book</li></ol></nav>
+
+<div class="card p-4" style="max-width: 860px">
+    <h1 class="h4 mb-3"><i class="bi bi-calendar-plus me-2"></i>Book an appointment</h1>
+
+    <form method="post">
+        <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Input.PatientId" class="form-label">Patient</label>
+                <select asp-for="Input.PatientId" class="form-select">
+                    <option value="">Select a patient...</option>
+                    @foreach (var p in Model.Patients)
+                    {
+                        <option value="@p.Id">@p.FullName (@p.MedicalRecordNumber)</option>
+                    }
+                </select>
+                <div class="form-text"><a asp-page="/Patients/Register">New patient? Register first</a></div>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.DoctorId" class="form-label">Doctor</label>
+                <select asp-for="Input.DoctorId" class="form-select" id="doctor">
+                    <option value="">Select a doctor...</option>
+                    @foreach (var d in Model.Doctors)
+                    {
+                        <option value="@d.Id">@d.FullName · @d.Specialization</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.Date" class="form-label">Date</label>
+                <input asp-for="Input.Date" type="date" class="form-control" id="date" />
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Available time slots</label>
+                <div id="slots" class="slot-grid">
+                    <div class="text-muted small">Select a doctor and a date to see free slots.</div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Input.Reason" class="form-label">Reason for visit</label>
+                <textarea asp-for="Input.Reason" class="form-control" rows="2" placeholder="e.g. Follow-up after blood test"></textarea>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Book appointment</button>
+            <a asp-page="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        // Loads free slots from the API whenever the doctor or date changes.
+        const doctorSelect = document.getElementById('doctor');
+        const dateInput = document.getElementById('date');
+        const slotsBox = document.getElementById('slots');
+        const previouslySelected = '@(Model.Input.Start?.ToString("yyyy-MM-ddTHH:mm:ss") ?? "")';
+
+        function message(text) {
+            slotsBox.innerHTML = '';
+            const div = document.createElement('div');
+            div.className = 'text-muted small';
+            div.textContent = text;
+            slotsBox.appendChild(div);
+        }
+
+        async function loadSlots() {
+            const doctorId = doctorSelect.value;
+            const date = dateInput.value;
+            if (!doctorId || !date) { message('Select a doctor and a date to see free slots.'); return; }
+
+            message('Loading...');
+            const response = await fetch(`/api/doctors/${doctorId}/slots?date=${date}`);
+            if (!response.ok) { message('Could not load slots. Please try again.'); return; }
+
+            const slots = await response.json();
+            if (slots.length === 0) { message('No free slots on this day. Try another date.'); return; }
+
+            slotsBox.innerHTML = '';
+            slots.forEach((slot, i) => {
+                const value = slot.start.substring(0, 19);
+                const id = 'slot' + i;
+
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.className = 'btn-check';
+                input.name = 'Input.Start';
+                input.id = id;
+                input.value = value;
+                input.checked = value === previouslySelected;
+
+                const label = document.createElement('label');
+                label.className = 'btn btn-outline-primary btn-sm';
+                label.htmlFor = id;
+                label.textContent = value.substring(11, 16);
+
+                slotsBox.append(input, label);
+            });
+        }
+
+        doctorSelect.addEventListener('change', loadSlots);
+        dateInput.addEventListener('change', loadSlots);
+        loadSlots();
+    </script>
+}

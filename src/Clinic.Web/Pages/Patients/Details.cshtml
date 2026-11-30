@@ -1,0 +1,79 @@
+@page "{id:int}"
+@model Clinic.Web.Pages.Patients.DetailsModel
+@{
+    ViewData["Title"] = Model.Patient.FullName;
+    var p = Model.Patient;
+}
+
+<nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a asp-page="Index">Patients</a></li><li class="breadcrumb-item active">@p.FullName</li></ol></nav>
+
+<div class="row g-3">
+    <div class="col-lg-4">
+        <div class="card p-4 mb-3">
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="stat-icon bg-primary-subtle text-primary rounded-circle" style="width:56px;height:56px;display:grid;place-items:center;font-size:1.5rem">
+                    <i class="bi bi-person"></i>
+                </div>
+                <div>
+                    <h1 class="h5 mb-0">@p.FullName</h1>
+                    <span class="badge text-bg-light border">@p.MedicalRecordNumber</span>
+                </div>
+            </div>
+            <dl class="row mb-0 small">
+                <dt class="col-5 text-muted fw-normal">Date of birth</dt><dd class="col-7">@p.DateOfBirth.ToString("dd MMM yyyy")</dd>
+                <dt class="col-5 text-muted fw-normal">Age</dt><dd class="col-7">@p.Age years</dd>
+                <dt class="col-5 text-muted fw-normal">Gender</dt><dd class="col-7">@p.Gender</dd>
+                <dt class="col-5 text-muted fw-normal">Registered</dt><dd class="col-7">@p.RegisteredAt.ToString("dd MMM yyyy")</dd>
+            </dl>
+            <a class="btn btn-primary w-100 mt-3" asp-page="/Appointments/Book" asp-route-patientId="@p.Id"><i class="bi bi-calendar-plus me-1"></i>Book appointment</a>
+        </div>
+
+        <div class="card p-4">
+            <h2 class="h6 mb-3">Contact details</h2>
+            <form method="post" asp-page-handler="Contact" asp-route-id="@p.Id">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger small" role="alert"></div>
+                <div class="mb-2">
+                    <label asp-for="Contact.Phone" class="form-label small"></label>
+                    <input asp-for="Contact.Phone" class="form-control form-control-sm" />
+                    <span asp-validation-for="Contact.Phone" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Contact.Email" class="form-label small"></label>
+                    <input asp-for="Contact.Email" class="form-control form-control-sm" />
+                    <span asp-validation-for="Contact.Email" class="text-danger small"></span>
+                </div>
+                <button class="btn btn-sm btn-outline-primary" type="submit">Save contact</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-white py-3"><h2 class="h6 mb-0"><i class="bi bi-clock-history me-1"></i>Appointment history</h2></div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead class="table-light"><tr><th>Date</th><th>Doctor</th><th>Reason</th><th>Status</th></tr></thead>
+                    <tbody>
+                    @if (Model.Appointments.Count == 0)
+                    {
+                        <tr><td colspan="4" class="text-center text-muted py-4">No appointments yet.</td></tr>
+                    }
+                    @foreach (var a in Model.Appointments)
+                    {
+                        <tr>
+                            <td class="text-nowrap">@a.Start.ToString("dd MMM yyyy")<div class="small text-muted">@a.Start.ToString("HH:mm") – @a.End.ToString("HH:mm")</div></td>
+                            <td>@a.DoctorName<div class="small text-muted">@a.Specialization</div></td>
+                            <td>
+                                @a.Reason
+                                @if (!string.IsNullOrEmpty(a.Notes)) { <div class="small text-muted"><i class="bi bi-journal-text"></i> @a.Notes</div> }
+                                @if (!string.IsNullOrEmpty(a.CancellationReason)) { <div class="small text-muted"><i class="bi bi-x-circle"></i> @a.CancellationReason</div> }
+                            </td>
+                            <td><span class="badge @UiHelpers.StatusBadge(a.Status)">@UiHelpers.StatusText(a.Status)</span></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

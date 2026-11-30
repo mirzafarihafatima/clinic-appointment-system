@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · CareDesk Clinic</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark app-navbar">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" asp-page="/Index"><i class="bi bi-heart-pulse-fill me-2"></i>CareDesk Clinic</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" asp-page="/Index"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" asp-page="/Appointments/Index"><i class="bi bi-calendar-week me-1"></i>Appointments</a></li>
+                <li class="nav-item"><a class="nav-link" asp-page="/Patients/Index"><i class="bi bi-people me-1"></i>Patients</a></li>
+                <li class="nav-item"><a class="nav-link" asp-page="/Doctors/Index"><i class="bi bi-person-badge me-1"></i>Doctors</a></li>
+            </ul>
+            <a class="btn btn-light btn-sm me-2" asp-page="/Appointments/Book"><i class="bi bi-plus-lg me-1"></i>Book appointment</a>
+            <a class="btn btn-outline-light btn-sm" href="/swagger" target="_blank"><i class="bi bi-braces me-1"></i>API</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle me-1"></i>@success
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] is string error)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle me-1"></i>@error
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @RenderBody()
+</main>
+
+<footer class="text-center text-muted small py-4">
+    Demo project · ASP.NET Core · Clean Architecture · PostgreSQL · All data is fictional
+</footer>
+
+<script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

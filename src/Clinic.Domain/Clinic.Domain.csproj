@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Domain layer has no dependencies on any other project or framework. -->
+
+</Project>

@@ -1,0 +1,42 @@
+:root {
+    --app-primary: #0f766e;
+    --app-primary-dark: #115e59;
+}
+
+body {
+    background: #f4f7f6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+
+.app-navbar { background: linear-gradient(90deg, var(--app-primary-dark), var(--app-primary)); }
+
+.btn-primary {
+    --bs-btn-bg: var(--app-primary);
+    --bs-btn-border-color: var(--app-primary);
+    --bs-btn-hover-bg: var(--app-primary-dark);
+    --bs-btn-hover-border-color: var(--app-primary-dark);
+    --bs-btn-active-bg: var(--app-primary-dark);
+}
+
+.card { border: 0; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
+
+.stat-card .stat-icon {
+    width: 48px; height: 48px;
+    display: grid; place-items: center;
+    border-radius: 12px;
+    font-size: 1.4rem;
+}
+
+.page-title { font-weight: 600; margin-bottom: 0; }
+
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: .5rem; }
+.slot-grid .btn-check + .btn { width: 100%; }
+
+.table > :not(caption) > * > * { vertical-align: middle; }
+
+/* Hide the validation summary box until there is something to show. */
+.validation-summary-valid { display: none; }

@@ -1,0 +1,39 @@
+@page
+@model Clinic.Web.Pages.Doctors.IndexModel
+@{
+    ViewData["Title"] = "Doctors";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 page-title">Doctors</h1>
+    <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-lg me-1"></i>Add doctor</a>
+</div>
+
+<div class="row g-3">
+    @foreach (var d in Model.Doctors)
+    {
+        <div class="col-md-6 col-xl-4">
+            <div class="card h-100 p-4 @(d.IsActive ? "" : "opacity-75")">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                        <h2 class="h6 mb-0">@d.FullName</h2>
+                        <div class="text-muted small">@d.Specialization</div>
+                    </div>
+                    <span class="badge @(d.IsActive ? "text-bg-success" : "text-bg-secondary")">@(d.IsActive ? "Active" : "Inactive")</span>
+                </div>
+                <ul class="list-unstyled small mb-3">
+                    <li><i class="bi bi-clock me-2 text-muted"></i>@d.DayStart.ToString("HH:mm") – @d.DayEnd.ToString("HH:mm") · @d.SlotMinutes-min slots</li>
+                    <li><i class="bi bi-calendar-x me-2 text-muted"></i>Off on @(d.WeeklyOffDay)s</li>
+                    <li><i class="bi bi-telephone me-2 text-muted"></i>@d.Phone</li>
+                    @if (d.Email is not null) { <li><i class="bi bi-envelope me-2 text-muted"></i>@d.Email</li> }
+                </ul>
+                <div class="mt-auto d-flex gap-2">
+                    <a class="btn btn-sm btn-outline-primary" asp-page="/Appointments/Index" asp-route-doctorId="@d.Id">Schedule</a>
+                    <form method="post" asp-page-handler="Toggle" asp-route-id="@d.Id" asp-route-activate="@(!d.IsActive)">
+                        <button class="btn btn-sm btn-outline-secondary" type="submit">@(d.IsActive ? "Deactivate" : "Activate")</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>
